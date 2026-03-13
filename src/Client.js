@@ -65,6 +65,8 @@ class Client {
             22: this.msg_minionSplit.bind(this),
             23: this.msg_minionEject.bind(this),
             24: this.msg_minionFreezeToggle.bind(this),
+            25: this.msg_onboardingAck.bind(this),
+            26: this.msg_onboardingSelection.bind(this),
             99: this.message_onChat.bind(this),
             254: this.message_onStat.bind(this),
         };
@@ -125,6 +127,14 @@ class Client {
     }
     msg_minionFreezeToggle(message) {
         this.socket.player.minionFrozen = !this.socket.player.minionFrozen;
+    }
+    msg_onboardingAck(message) {
+        if (message.length !== 1) return;
+        this.server.onOnboardingAck(this.socket.player);
+    }
+    msg_onboardingSelection(message) {
+        if (message.length !== 2) return;
+        this.server.onboardingManager.setEnabled(this.socket.player, !!message[1]);
     }
     message_onChat(message) {
         if (message.length < 3) return;

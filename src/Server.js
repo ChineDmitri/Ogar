@@ -15,6 +15,7 @@ const Client = require('./Client');
 const PlayerCommand = require('./modules/PlayerCommand');
 const BotLoader = require('./ai/BotLoader');
 const Gamemode = require('./gamemodes');
+const OnboardingManager = require('./onboarding/OnboardingManager');
 const Packet = require('./packet');
 const UserRoleEnum = require('./enum/UserRoleEnum');
 
@@ -42,6 +43,7 @@ class Server {
         this.leaderboard = []; // For leaderboard
         this.leaderboardType = -1; // No type
         this.bots = new BotLoader(this);
+        this.onboardingManager = new OnboardingManager(this);
 
         // Main loop tick
         this.startTime = Date.now();
@@ -431,6 +433,9 @@ class Server {
             }
         }
     }
+    onOnboardingAck(player) {
+        this.onboardingManager.onAcknowledge(player);
+    }
     timerLoop() {
         var timeStep = 40; // vanilla: 40
         var ts = Date.now();
@@ -492,6 +497,7 @@ class Server {
             }
             for (const m of eatCollisions) this.resolveCollision(m);
             this.mode.onTick(this);
+            this.onboardingManager.onTick();
             this.ticks++;
         }
         this.updateClients();
@@ -507,7 +513,7 @@ class Server {
     }
     // update remerge first
     movePlayer(cell, client) {
-        if (client.socket.isConnected == false || client.frozen || !client.mouse)
+        if (client.socket.isConnected == false || client.frozen || client.onboardingLocked || !client.mouse)
             return; // Do not move
         // get movement from vector
         var d = client.mouse.difference(cell.position);
@@ -643,6 +649,10 @@ class Server {
         check.onEat(cell);
         cell.onEaten(check);
         cell.killer = check;
+        if (check.owner) {
+            this.mode.onPlayerEat(check.owner, cell);
+            this.onboardingManager.onPlayerEat(check.owner, cell);
+        }
         // Remove cell
         this.removeNode(cell);
     }
@@ -723,6 +733,7 @@ class Server {
         player.isMi ? this.addNode(cell) : this.safeSpawn(cell);
         // Set initial mouse coords
         player.mouse.assign(pos);
+        this.onboardingManager.onPlayerSpawn(player);
     }
     willCollide(cell) {
         const x = cell.position.x;

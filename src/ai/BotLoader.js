@@ -6,6 +6,7 @@ const FakeSocket = require('./FakeSocket');
 const Client = require('../Client');
 const BotPlayer = require('./BotPlayer');
 const MinionPlayer = require('./MinionPlayer');
+const OnboardingBotPlayer = require('./OnboardingBotPlayer');
 
 const botnameFile = "./ai/botnames.txt";
 let botnames = null;
@@ -20,6 +21,7 @@ class BotLoader {
     addBot() {
         // Create a FakeSocket instance and assign its properties.
         const socket = new FakeSocket(this.server);
+        socket.isBotSocket = true;
         socket.player = new BotPlayer(this.server, socket);
         socket.client = new Client(this.server, socket);
 
@@ -31,6 +33,16 @@ class BotLoader {
         this.server.clients.push(socket);
         socket.client.setNickname(name);
     }
+    addOnboardingBot(options = {}) {
+        const socket = new FakeSocket(this.server);
+        socket.isBotSocket = true;
+        socket.isOnboardingBotSocket = true;
+        socket.player = new OnboardingBotPlayer(this.server, socket, options);
+        socket.client = new Client(this.server, socket);
+        this.server.clients.push(socket);
+        socket.client.setNickname(options.name || `Tutor Bot ${this.botCount++}`);
+        return socket.player;
+    }
     addMinion(owner, name, mass) {
         // Aliases
         const maxSize = this.server.config.minionMaxStartSize;
@@ -38,6 +50,7 @@ class BotLoader {
 
         // Create a FakeSocket instance and assign its properties.
         const socket = new FakeSocket(this.server);
+        socket.isBotSocket = true;
         socket.player = new MinionPlayer(this.server, socket, owner);
         socket.client = new Client(this.server, socket);
 

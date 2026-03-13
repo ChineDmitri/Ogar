@@ -29,6 +29,9 @@ class Virus extends Cell {
     onEaten(cell) {
         if (!cell.owner)
             return;
+        if (cell.owner.server && cell.owner.server.onboardingManager) {
+            cell.owner.server.onboardingManager.onVirusHit(cell.owner);
+        }
         var config = this.server.config;
         var cellsLeft = (config.virusMaxCells || config.playerMaxCells) - cell.owner.cells.length;
         if (cellsLeft <= 0)
