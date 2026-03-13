@@ -18,7 +18,7 @@ module.exports = Object.seal({
 // [LOGGING]
 // logVerbosity: Console log level (0=NONE// 1=FATAL// 2=ERROR// 3=WARN// 4=INFO// 5=DEBUG)
 // logFileVerbosity: File log level
-"logVerbosity": 4,
+"logVerbosity": 5,
 "logFileVerbosity": 5,
 
 // [SERVER]
@@ -42,7 +42,7 @@ module.exports = Object.seal({
 "serverPort": 8080,
 "serverBind": "0.0.0.0",
 "serverTracker": 0,
-"serverGamemode": 0,
+"serverGamemode": 4,
 "serverBots": 0,
 "serverViewBaseX": 1920,
 "serverViewBaseY": 1080,
@@ -53,6 +53,7 @@ module.exports = Object.seal({
 "mobilePhysics": 0,
 "badWordFilter": 1,
 "serverRestart": 0,
+"onboardingTargetMass": 40,
 
 // [CLIENT]
 // serverMaxLB: Controls the maximum players displayed on the leaderboard.
@@ -87,8 +88,8 @@ module.exports = Object.seal({
 
 // [BORDER]
 // Border size (vanilla 14142.135623730952)
-"borderWidth": 14142.135623730952,
-"borderHeight": 14142.135623730952,
+"borderWidth": 3000,
+"borderHeight": 3000,
 
 // [FOOD]
 // foodMinSize: vanilla 10 (mass: 10*10/100: 1 mass)
