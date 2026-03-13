@@ -30,6 +30,12 @@ class Mode {
     onCellRemove(cell) {
         // Called when a player cell is removed
     }
+    onPlayerEat(killerPlayer, preyCell) {
+        // Called when a player cell eats another cell
+    }
+    onVirusHit(player) {
+        // Called when a player pops on a virus
+    }
     updateLB(server) {
         // Called when the leaderboard update function is called
         server.leaderboardType = this.packetLB;

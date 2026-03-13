@@ -8,6 +8,7 @@ module.exports = {
     UpdatePosition: require('./UpdatePosition'),
     ServerStat: require('./ServerStat'),
     SetBorder: require('./SetBorder'),
+    OnboardingState: require('./OnboardingState'),
     UpdateNodes: require('./UpdateNodes'),
     UpdateLeaderboard: require('./UpdateLeaderboard'),
     LeaderboardPosition: require('./LeaderboardPosition'),

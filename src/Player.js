@@ -45,6 +45,8 @@ class Player {
         // Custom commands
         this.spawnmass = 0;
         this.frozen = false;
+        this.wantsOnboarding = false;
+        this.onboardingLocked = false;
         this.customspeed = 0;
         this.rec = false;
         // Minions
@@ -304,12 +306,12 @@ class Player {
             // Disable mergeOverride on the last merging cell
             if (this.cells.length <= 2) this.mergeOverride = false;
             // Cant split if merging or frozen
-            if (this.mergeOverride || this.frozen) return;
+            if (this.mergeOverride || this.frozen || this.onboardingLocked) return;
             this.server.splitCells(this);
         }
     }
     eject() {
-        if (this.spectate || !this.server.run) return;
+        if (this.spectate || !this.server.run || this.frozen || this.onboardingLocked) return;
         this.server.ejectMass(this);
     }
     spectateToggle() {
